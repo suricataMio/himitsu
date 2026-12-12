@@ -1,31 +1,19 @@
 import { Card, CardContent } from "@/components/ui/card";
-import { type FamilyEvent, getEventsForYear } from "@/lib/events";
+import { getEventsForYear } from "@/lib/events";
 import { format, isSameDay } from "date-fns";
 import { zhCN } from "date-fns/locale";
 import { Lunar } from "lunar-javascript";
-import { useEffect, useState } from "react";
+import { useMemo, useState } from "react";
 
 export function FamilyCalendar() {
   // Always fixed to today
   const [date] = useState<Date>(new Date());
-  const [events, setEvents] = useState<FamilyEvent[]>([]);
-  const [lunarDate, setLunarDate] = useState<string>('');
-
-  useEffect(() => {
-    const year = new Date().getFullYear();
-    const loadedEvents = [
-        ...getEventsForYear(year),
-        ...getEventsForYear(year + 1)
-    ];
-    setEvents(loadedEvents);
-  }, []);
-
-  useEffect(() => {
-      if (date) {
-          const lunar = Lunar.fromDate(date);
-          setLunarDate(`${lunar.getMonthInChinese()}月${lunar.getDayInChinese()}`);
-      }
+  const events = useMemo(() => {
+    const year = date.getFullYear();
+    return [...getEventsForYear(year), ...getEventsForYear(year + 1)];
   }, [date]);
+  const lunar = Lunar.fromDate(date);
+  const lunarDate = `${lunar.getMonthInChinese()}月${lunar.getDayInChinese()}`;
 
   const selectedEvents = events.filter(e => isSameDay(e.date, date));
 
