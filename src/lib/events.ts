@@ -6,8 +6,8 @@
  * - 生日管理（支持公历和农历生日转换）
  * - 即将到来的事件获取
  */
-import { Lunar, Solar } from 'lunar-javascript';
-import { addYears, differenceInDays, isAfter, isSameDay, parseISO, setYear, startOfDay } from 'date-fns';
+import { Lunar } from 'lunar-javascript';
+import { differenceInDays, isAfter, isSameDay, parseISO, startOfDay } from 'date-fns';
 
 /** 事件类型：纪念日 | 生日 | 节假日 */
 export type EventType = 'anniversary' | 'birthday' | 'holiday';

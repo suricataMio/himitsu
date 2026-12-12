@@ -6,7 +6,8 @@
 import { ArrowLeft } from "lucide-react";
 import { Link } from "wouter";
 
-import { CatCareDashboard, catProfiles } from "@/components/home/CatCareDashboard";
+import { CatCareDashboard } from "@/components/home/CatCareDashboard";
+import { catProfiles } from "@/lib/cat-profiles";
 import { HomeBackground } from "@/components/home/HomeBackground";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { catIdForRoute } from "@/lib/routeParams";

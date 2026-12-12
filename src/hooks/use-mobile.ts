@@ -9,6 +9,14 @@ import * as React from "react"
 /** 移动端断点宽度（像素） */
 const MOBILE_BREAKPOINT = 768
 
+const getSnapshot = () => window.matchMedia(`(max-width: ${MOBILE_BREAKPOINT - 1}px)`).matches
+const getServerSnapshot = () => false
+const subscribe = (onChange: () => void) => {
+  const query = window.matchMedia(`(max-width: ${MOBILE_BREAKPOINT - 1}px)`)
+  query.addEventListener("change", onChange)
+  return () => query.removeEventListener("change", onChange)
+}
+
 /**
  * 检测是否为移动端设备
  * 
@@ -24,26 +32,5 @@ const MOBILE_BREAKPOINT = 768
  * }
  */
 export function useIsMobile() {
-  const [isMobile, setIsMobile] = React.useState<boolean | undefined>(undefined)
-
-  React.useEffect(() => {
-    // 创建媒体查询监听器
-    const mql = window.matchMedia(`(max-width: ${MOBILE_BREAKPOINT - 1}px)`)
-    
-    // 视口变化时的处理函数
-    const onChange = () => {
-      setIsMobile(window.innerWidth < MOBILE_BREAKPOINT)
-    }
-    
-    // 添加监听器
-    mql.addEventListener("change", onChange)
-    
-    // 初始化状态
-    setIsMobile(window.innerWidth < MOBILE_BREAKPOINT)
-    
-    // 清理：移除监听器
-    return () => mql.removeEventListener("change", onChange)
-  }, [])
-
-  return !!isMobile
+  return React.useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot)
 }

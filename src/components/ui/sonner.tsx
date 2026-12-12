@@ -8,18 +8,16 @@ import {
 import { Toaster as Sonner, type ToasterProps } from "sonner"
 import * as React from "react"
 
+const getTheme = () => document.documentElement.classList.contains("dark") ? "dark" : "light"
+const getServerTheme = () => "light" as const
+const subscribeTheme = (onChange: () => void) => {
+  const observer = new MutationObserver(onChange)
+  observer.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] })
+  return () => observer.disconnect()
+}
+
 const Toaster = ({ ...props }: ToasterProps) => {
-  // Detect theme from document class (set by ThemeContext)
-  const [theme, setTheme] = React.useState<"light" | "dark">("light")
-  
-  React.useEffect(() => {
-    const observer = new MutationObserver(() => {
-      setTheme(document.documentElement.classList.contains("dark") ? "dark" : "light")
-    })
-    observer.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] })
-    setTheme(document.documentElement.classList.contains("dark") ? "dark" : "light")
-    return () => observer.disconnect()
-  }, [])
+  const theme = React.useSyncExternalStore(subscribeTheme, getTheme, getServerTheme)
 
   return (
     <Sonner
